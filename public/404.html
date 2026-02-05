@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tranqui</title>
+    <script>
+      (function () {
+        const path = decodeURI(window.location.pathname);
+        const redirect = path.split('/').slice(0, -1).join('/') + '/?redirect=' + encodeURIComponent(path);
+        window.history.replaceState(null, null, redirect);
+      })();
+    </script>
+  </head>
+  <body>
+    <script>
+      window.location.replace(window.location.pathname.slice(0, -10) + '/?redirect=' + encodeURIComponent(window.location.pathname));
+    </script>
+  </body>
+</html>
